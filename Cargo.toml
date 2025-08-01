@@ -1,0 +1,56 @@
+[package]
+name = "shell-rust"
+version = "0.1.0"
+edition = "2024"
+build = "src/build.rs"
+[dependencies]
+logos = "0.12.0"
+lazy_static = "1.5.0"
+chumsky = "0.9.3"
+futures = "0.3.31"
+tokio = { version = "1.43.0", features = ["rt", "rt-multi-thread", "macros", "fs"] }
+ariadne = { version = "0.5.0", features = ["concolor"] }
+filetime = "0.2.25"
+colored = "2"
+humansize = "1"
+rand = "0.8.5"
+glob = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+ratatui = "0.29.0"
+crossterm = "0.28.1"
+chrono = "0.4"
+fs2 = "0.4"
+rayon = "1.8"
+cfg-if = "1"
+nix = { version = "0.5.1" }
+walkdir = "2"
+fuzzy-matcher = "0.3.7"
+clap = { version = "4", features = ["derive"] }
+libc = "0.2.174"
+dirs = "5.0.1"
+netstat2 = "0.11.1"
+sysinfo = { version = "0.28.4", features = [] }
+reqwest = { version = "0.12.22", default-features = false, features = ["rustls-tls", "blocking"] }
+surge-ping = "0.4"
+regex = "1.11.1"
+ctrlc = "3.2"
+url = "2.5.4"
+rustyline = { version = "16.0.0" , features = ["with-sqlite-history","default","buffer-redux","case_insensitive_history_search","custom-bindings","derive","fd-lock","home","radix_trie","regex","rusqlite","rustyline-derive","signal-hook","skim","termios","with-dirs","with-file-history","with-fuzzy",] }
+reedline = "0.41.0"
+anyhow = "1.0.98"
+arboard = "3"
+copypasta = "0.10.2"
+get_if_addrs = "0.5"
+hostname = "0.4.1"
+nu-ansi-term = "*"
+shell-escape = "0.1"
+uptime_lib = "0.3.1"
+once_cell = "1.21.3"
+whoami = "1.4"
+[target.'cfg(unix)'.dependencies]
+users = "0.11"
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.52", features = ["Win32", "Win32_UI", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Security", "Win32_System", "Win32_System_Threading", "Win32_Foundation", "Win32_Security_Authentication", "Win32_Security_Authentication_Identity", "Win32_Security_Authorization", "Win32_System_SystemInformation"] }
+winreg = "0.10"
+[build-dependencies]
